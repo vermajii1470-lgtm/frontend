@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry Aavi ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffd1dc, #ff758c);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🌹 ROSE HEART BACKGROUND */
+.rose-heart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 70vw;
+    max-width: 420px;
+    height: 65vw;
+    max-height: 380px;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.55;
+    animation: floatRose 8s ease-in-out infinite;
+    filter: blur(1px);
+}
+@keyframes floatRose {
+    0%,100% { transform: translate(-50%, -52%) scale(1); }
+    50% { transform: translate(-50%, -48%) scale(1.05); }
+}
+.rose {
+    position: absolute;
+    font-size: 18px;
+    animation: rosePulse 4s ease-in-out infinite;
+}
+@keyframes rosePulse {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+
+/* 🌸 SMALL BACKGROUND HEARTS */
+.tiny-heart {
+    position: absolute;
+    color: rgba(255,255,255,0.35);
+    font-size: 12px;
+    animation: tinyFloat linear infinite;
+    z-index: 0;
+}
+@keyframes tinyFloat {
+    0% { transform: translateY(110vh); opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* MAIN SCENE */
+.scene {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 1200px;
+    z-index: 5;
+    width: 100%;
+}
+
+/* 💖 CARD */
+.card {
+    width: min(90vw, 400px);
+    height: min(82vh, 540px);
+    margin: auto;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+.card.flipped { transform: rotateY(180deg); }
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: rgba(255,255,255,0.96);
+    border-radius: 28px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* FRONT */
+.card-front h1 {
+    color: #ff2f68;
+    font-size: clamp(22px, 5vw, 28px);
+}
+
+p {
+    color: #444;
+    font-size: clamp(14px, 4vw, 16px);
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+.highlight {
+    color: #ff2f68;
+    font-weight: 600;
+}
+
+.big-heart {
+    font-size: clamp(42px, 10vw, 55px);
+    animation: beat 1.2s infinite;
+    margin: 10px 0;
+}
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+/* BACK */
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #ffe6eb, #ffffff);
+}
+
+.shayari {
+    font-size: clamp(14px, 4.2vw, 17px);
+    color: #b0003a;
+    font-style: italic;
+    line-height: 1.9;
+    margin-top: 10px;
+}
+
+/* 🌸 BUTTONS */
+button {
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff2f68, #ff758c);
+    border: none;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: clamp(14px, 4vw, 15px);
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.05);
+}
+
+/* 💖 CELEBRATION */
+#celebration {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 182, 193, 0.96);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 999;
+    padding: 20px;
+}
+#celebration h1 {
+    font-size: clamp(26px, 6vw, 34px);
+    color: #b0003a;
+}
+#celebration p {
+    font-size: clamp(15px, 4.5vw, 18px);
+    color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio autoplay loop>
+  <source src="tujhko-jo-paaya.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌸 SMALL HEARTS -->
+<span class="tiny-heart" style="left:10%; animation-duration:22s;">♥</span>
+<span class="tiny-heart" style="left:30%; animation-duration:26s;">♥</span>
+<span class="tiny-heart" style="left:50%; animation-duration:20s;">♥</span>
+<span class="tiny-heart" style="left:70%; animation-duration:28s;">♥</span>
+<span class="tiny-heart" style="left:90%; animation-duration:24s;">♥</span>
+
+<!-- 🌹 ROSE HEART -->
+<div class="rose-heart">
+    <span class="rose" style="top:20%; left:30%;">🌹</span>
+    <span class="rose" style="top:30%; left:22%;">🌹</span>
+    <span class="rose" style="top:45%; left:26%;">🌹</span>
+    <span class="rose" style="top:20%; left:55%;">🌹</span>
+    <span class="rose" style="top:30%; left:63%;">🌹</span>
+    <span class="rose" style="top:45%; left:59%;">🌹</span>
+    <span class="rose" style="top:62%; left:45%;">🌹</span>
+    <span class="rose" style="top:70%; left:50%;">🌹</span>
+</div>
+
+<div class="scene">
+<div class="card" id="flipCard">
+
+<!-- FRONT -->
+<div class="card-face card-front">
+<h1>Aavi… I’m Truly Sorry 🥺</h1>
+<div class="big-heart">❤️</div>
+
+<p>
+I know I made you angry,<br>
+and those <span class="highlight">2 days</span> without you<br>
+felt really empty 💔
+</p>
+
+<p>
+I never meant to hurt you.<br>
+Please forgive me, Aavi.<br>
+You mean the world to me 🌍
+</p>
+
+<p class="highlight">
+You are my peace, my happiness, my home.
+</p>
+
+<button onclick="flipCard()">Tap to Read My Heart 💌</button>
+</div>
+
+<!-- BACK -->
+<div class="card-face card-back">
+<h1>For You, Aavi ❤️</h1>
+
+<div class="shayari">
+Gussa tumhara bhi jayaz hai,<br>
+Par doori tumhari bardasht nahi hoti…<br><br>
+Sorry meri jaan,<br>
+Tumhare bina meri zindagi adhoori hoti hai ❤️
+</div>
+
+<button onclick="forgive()">Yes, I Forgive You 💖</button>
+</div>
+
+</div>
+</div>
+
+<!-- 💖 CELEBRATION -->
+<div id="celebration">
+<div>
+<h1>Thank You Aavi 💖</h1>
+<p>
+You just made my heart calm again 🌸<br>
+I promise to love you gently… always ❤️
+</p>
+</div>
+</div>
+
+<script>
+function flipCard() {
+    document.getElementById("flipCard").classList.toggle("flipped");
+}
+function forgive() {
+    document.getElementById("celebration").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
